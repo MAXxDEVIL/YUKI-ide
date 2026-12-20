@@ -369,13 +369,12 @@ class TestFontFamily(unittest.TestCase):
         self.assertFalse(settings.get(settings._font_keys[0]))
 
     def test_font_switch(self):
-        k1 = settings._font_keys[1]
-        k2 = settings._font_keys[2]
-        settings.toggle_radio(k1)
-        self.assertTrue(settings.get(k1))
-        settings.toggle_radio(k2)
-        self.assertTrue(settings.get(k2))
-        self.assertFalse(settings.get(k1))
+        first_key, second_key = settings._font_keys[:2]
+        settings.toggle_radio(second_key)
+        self.assertTrue(settings.get(second_key))
+        settings.toggle_radio(first_key)
+        self.assertTrue(settings.get(first_key))
+        self.assertFalse(settings.get(second_key))
 
     def test_font_toggle_off(self):
         k = settings._font_keys[1]
